@@ -1,0 +1,50 @@
+# Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+captures/
+.navigation/
+
+# Logs y sistema
+*.log
+*.swp
+*.tmp
+*.lock
+.DS_Store
+Thumbs.db
+
+# Archivos de empaquetado
+*.apk
+*.ap_
+*.aab
+
+# Archivos de firma/keystore (nunca subir credenciales)
+*.jks
+*.keystore
+*.pem
+
+# Archivos de test y profiling
+*.ec
+*.hprof
+
+# Configuración específica de OS
+.vscode/
+*.orig
+
+# Jetpack Compose previews
+*.preview
+
+# Dependencias
+/.gradle/
+/build/
+/captures/
+/outputs/
+
