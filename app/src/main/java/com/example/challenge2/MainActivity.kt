@@ -4,44 +4,46 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.challenge2.ui.theme.Challenge2Theme
+import androidx.compose.ui.graphics.Color
+import com.example.challenge2.ui.theme.components.AppTopBar
+import com.example.challenge2.ui.theme.components.BottomNavigation
+import com.example.challenge2.ui.theme.components.ItemDetail
+import com.example.challenge2.ui.theme.components.ItemList
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Challenge2Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+            MaterialTheme {
+                Scaffold(
+                    topBar = {
+                        AppTopBar("Menu", onMenuClick = {}, onProfileClick = {})
+                    },
+                    bottomBar = {
+                        BottomNavigation()
+                    },
+                    containerColor = Color.White,
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .background(Color(0xFFF4EDEB))
+                            .padding(innerPadding)
+                    ) {
+                        ItemList()
+                        //ItemDetail()
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Challenge2Theme {
-        Greeting("Android")
     }
 }
