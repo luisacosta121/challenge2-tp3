@@ -14,7 +14,7 @@ fun BuyButton() {
         onClick = { /* TODO: buy */ },
         shape = RoundedCornerShape(24.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Brown,
+            containerColor = Color.Black,
             contentColor = Color.White
         )
     ) {

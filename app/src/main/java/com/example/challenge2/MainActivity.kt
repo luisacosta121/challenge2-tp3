@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.challenge2.ui.theme.components.AppTopBar
 import com.example.challenge2.ui.theme.components.BottomNavigation
-import com.example.challenge2.ui.theme.components.ItemDetail
-import com.example.challenge2.ui.theme.components.ItemList
+import com.example.challenge2.ui.theme.screens.ItemFavorites
+import com.example.challenge2.ui.theme.screens.SettingsPage
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,8 +39,10 @@ class MainActivity : ComponentActivity() {
                             .background(Color(0xFFF4EDEB))
                             .padding(innerPadding)
                     ) {
-                        ItemList()
+                        //ItemList()
                         //ItemDetail()
+                        //ItemFavorites(5)
+                        SettingsPage()
                     }
                 }
             }
